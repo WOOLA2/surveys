@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Financial Survey</title>
+    <style>
+        :root {
+            --primary-blue: #2563eb;
+            --secondary-blue: #1d4ed8;
+            --accent-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --primary-green: #10b981;
+            --secondary-green: #059669;
+            --light-green: #d1fae5;
+            --dark-text: #1e293b;
+            --medium-text: #475569;
+            --light-text: #64748b;
+            --background: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, var(--background) 0%, #f0f9ff 100%);
+            color: var(--dark-text);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .survey-card {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+            animation: fadeIn 0.8s ease-out;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+            color: white;
+            padding: 40px 30px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 15px;
+            letter-spacing: -0.5px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            font-weight: 400;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-container {
+            padding: 40px;
+        }
+        
+        .intro-section {
+            background-color: var(--light-blue);
+            border-radius: 10px;
+            padding: 25px;
+            margin-bottom: 35px;
+            border-left: 5px solid var(--primary-blue);
+        }
+        
+        .intro-title {
+            color: var(--primary-blue);
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .intro-title::before {
+            content: "💡";
+        }
+        
+        .intro-text {
+            color: var(--medium-text);
+            font-size: 1rem;
+        }
+        
+        .form-group {
+            margin-bottom: 32px;
+            animation: slideUp 0.5s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .form-group:nth-child(1) { animation-delay: 0.1s; }
+        .form-group:nth-child(2) { animation-delay: 0.2s; }
+        .form-group:nth-child(3) { animation-delay: 0.3s; }
+        .form-group:nth-child(4) { animation-delay: 0.4s; }
+        .form-group:nth-child(5) { animation-delay: 0.5s; }
+        .form-group:nth-child(6) { animation-delay: 0.6s; }
+        .form-group:nth-child(7) { animation-delay: 0.7s; }
+        
+        label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--dark-text);
+            font-size: 1.1rem;
+        }
+        
+        .question-number {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 28px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin-right: 10px;
+        }
+        
+        input[type="text"],
+        input[type="number"],
+        select {
+            width: 100%;
+            padding: 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: white;
+            color: var(--dark-text);
+        }
+        
+        input[type="text"]:focus,
+        input[type="number"]:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        .radio-group,
+        .checkbox-group {
+            margin-bottom: 10px;
+        }
+        
+        .radio-option,
+        .checkbox-option {
+            display: flex;
+            align-items: center;
+            padding: 16px 20px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border: 2px solid var(--border-color);
+            transition: var(--transition);
+            cursor: pointer;
+            background-color: white;
+        }
+        
+        .radio-option:hover,
+        .checkbox-option:hover {
+            border-color: var(--accent-blue);
+            background-color: var(--light-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+        
+        .radio-option input[type="radio"],
+        .checkbox-option input[type="checkbox"] {
+            margin-right: 15px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+        
+        .radio-option label,
+        .checkbox-option label {
+            margin: 0;
+            font-weight: 500;
+            cursor: pointer;
+            flex: 1;
+        }
+        
+        .option-value {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: var(--secondary-green);
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        button[type="submit"] {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+            color: white;
+            border: none;
+            padding: 18px 40px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 700;
+            display: block;
+            margin: 50px auto 0;
+            transition: var(--transition);
+            width: 100%;
+            max-width: 300px;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+        }
+        
+        button[type="submit"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+        }
+        
+        button[type="submit"]:active {
+            transform: translateY(0);
+        }
+        
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background-color: var(--border-color);
+            border-radius: 4px;
+            margin-bottom: 30px;
+            overflow: hidden;
+        }
+        
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue) 0%, var(--primary-green) 100%);
+            width: 14%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+        
+        .footer-note {
+            text-align: center;
+            margin-top: 30px;
+            color: var(--light-text);
+            font-size: 0.9rem;
+            padding: 15px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .container { padding: 10px; }
+            .form-container { padding: 25px; }
+            .header { padding: 30px 20px; }
+            h1 { font-size: 2rem; }
+            .radio-option, .checkbox-option { padding: 14px 18px; }
+        }
+        
+        @media (max-width: 480px) {
+            h1 { font-size: 1.7rem; }
+            .form-container { padding: 20px; }
+            .radio-option, .checkbox-option { padding: 12px 15px; }
+            .option-value { display: none; }
+        }
+        
+        input[type="checkbox"], input[type="radio"] {
+            -webkit-appearance: none;
+            appearance: none;
+            background-color: white;
+            margin: 0;
+            font: inherit;
+            color: var(--border-color);
+            width: 1.2em;
+            height: 1.2em;
+            border: 2px solid var(--border-color);
+            display: grid;
+            place-content: center;
+        }
+        
+        input[type="radio"] { border-radius: 50%; }
+        input[type="checkbox"] { border-radius: 4px; }
+        
+        input[type="radio"]::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            border-radius: 50%;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            box-shadow: inset 1em 1em var(--primary-blue);
+        }
+        
+        input[type="checkbox"]::before {
+            content: "";
+            width: 0.65em;
+            height: 0.65em;
+            transform: scale(0);
+            transition: 120ms transform ease-in-out;
+            background-color: var(--primary-green);
+            border-radius: 2px;
+        }
+        
+        input[type="radio"]:checked::before { transform: scale(1); }
+        input[type="checkbox"]:checked::before { transform: scale(1); }
+        input[type="radio"]:checked, input[type="checkbox"]:checked { border-color: var(--primary-blue); }
+        .radio-option input[type="radio"]:checked ~ label, .checkbox-option input[type="checkbox"]:checked ~ label {
+            color: var(--primary-blue); font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="survey-card">
+            <div class="header">
+                <h1>Student Financial Survey</h1>
+                <p class="subtitle">Understanding financial perspectives of students in Lesotho for research and development purposes</p>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            
+            <div class="form-container">
+                <div class="intro-section">
+                    <div class="intro-title">Confidential & Anonymous</div>
+                    <p class="intro-text">Thank you for participating in this confidential survey about student finances in Lesotho. Your honest responses will help us better understand financial challenges and develop supportive solutions. All information is anonymous and will be used for research purposes only.</p>
+                </div>
+                
+                <!-- Formspree-integrated form -->
+                <form action="https://formspree.io/f/xrbnydej" method="POST" id="surveyForm">
+                    <!-- all your form groups (1-7) remain unchanged -->
+                    <div class="form-group">
+                        <label for="name">
+                            <span class="question-number">1</span> Full Name:
+                        </label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="university">
+                            <span class="question-number">2</span> University/Institution:
+                        </label>
+                        <select id="university" name="university" required>
+                            <option value="">-- Select your institution --</option>
+                            <option value="NUL">National University of Lesotho (NUL)</option>
+                            <option value="Limkokwing">Limkokwing University of Creative Technology</option>
+                            <option value="Lerotholi">Lerotholi Polytechnic</option>
+                            <option value="LCE">Lesotho College of Education</option>
+                            <option value="Botho">Botho University Lesotho</option>
+                            <option value="LAC">Lesotho Agricultural College</option>
+                            <option value="Other">Other Institution</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="year">
+                            <span class="question-number">3</span> Current Year of Study:
+                        </label>
+                        <input type="number" id="year" name="year" min="1" max="6" required placeholder="e.g. 2">
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="question-number">4</span> How would you describe your current financial situation as a student?
+                        </label>
+                        <div class="radio-option">
+                            <input type="radio" id="financial1" name="financial_situation" value="very_struggling" required>
+                            <label for="financial1">I'm struggling to meet basic needs <span class="option-value">Difficult</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="financial2" name="financial_situation" value="managing">
+                            <label for="financial2">I'm managing but with no savings <span class="option-value">Balanced</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="financial3" name="financial_situation" value="comfortable">
+                            <label for="financial3">I'm comfortable with some savings <span class="option-value">Stable</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="financial4" name="financial_situation" value="secure">
+                            <label for="financial4">I'm financially secure with good savings <span class="option-value">Secure</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="question-number">5</span> What are your main sources of income while studying? (Select all that apply)
+                        </label>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="income1" name="income_sources" value="nmds">
+                            <label for="income1">NMDS funding <span class="option-value">Common</span></label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="income2" name="income_sources" value="family">
+                            <label for="income2">Family support <span class="option-value">Family</span></label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="income3" name="income_sources" value="part_time">
+                            <label for="income3">Part-time work <span class="option-value">Work</span></label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="income4" name="income_sources" value="scholarship">
+                            <label for="income4">Scholarship <span class="option-value">Scholarship</span></label>
+                        </div>
+                        <div class="checkbox-option">
+                            <input type="checkbox" id="income5" name="income_sources" value="other">
+                            <label for="income5">Other sources <span class="option-value">Other</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="question-number">6</span> How much money do you think you will have available immediately after graduation?
+                        </label>
+                        <div class="radio-option">
+                            <input type="radio" id="graduation1" name="post_graduation" value="nothing" required>
+                            <label for="graduation1">Nothing - I'll be completely broke <span class="option-value">Zero</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="graduation2" name="post_graduation" value="very_little">
+                            <label for="graduation2">Very little (less than M1,000) <span class="option-value">Minimal</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="graduation3" name="post_graduation" value="some">
+                            <label for="graduation3">Some savings (M1,000 - M5,000) <span class="option-value">Moderate</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="graduation4" name="post_graduation" value="significant">
+                            <label for="graduation4">Significant amount (more than M5,000) <span class="option-value">Substantial</span></label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>
+                            <span class="question-number">7</span> Would you be interested in starting your own project or business after graduation if you had the capital?
+                        </label>
+                        <div class="radio-option">
+                            <input type="radio" id="project1" name="project_interest" value="very_interested" required>
+                            <label for="project1">Yes, very interested - I have ideas but no capital <span class="option-value">Eager</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="project2" name="project_interest" value="somewhat_interested">
+                            <label for="project2">Somewhat interested - I might consider it <span class="option-value">Interested</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="project3" name="project_interest" value="not_sure">
+                            <label for="project3">Not sure - I need more information <span class="option-value">Unsure</span></label>
+                        </div>
+                        <div class="radio-option">
+                            <input type="radio" id="project4" name="project_interest" value="not_interested">
+                            <label for="project4">No, I prefer to seek employment <span class="option-value">Employment</span></label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit">Submit Survey</button>
+                </form>
+                
+                <div class="footer-note">
+                    <p>Your participation is greatly appreciated. This survey is anonymous and all data will be kept confidential.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
